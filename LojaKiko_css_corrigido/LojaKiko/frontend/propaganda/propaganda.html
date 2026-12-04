@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propagandas | KIKO MILANO</title>
+    <link rel="stylesheet" href="/propaganda/propaganda.css">
+    <link rel="stylesheet" href="/crud-global.css">
+    <link rel="stylesheet" href="/alerta.css">
+    <link rel="stylesheet" href="/kiko-theme.css">
+</head>
+<body>
+    <nav class="crud-topbar"><a href="/menu/cadastros">← Voltar à Central de Cadastros</a></nav>
+    <header><h1>Propagandas da loja</h1><p>Cadastre os banners que aparecem no início da vitrine.</p></header>
+    <main>
+        <div class="crud-tabs">
+            <button type="button" class="crud-tab active" data-tab="dados">Dados</button>
+            <button type="button" class="crud-tab" data-tab="tabela">Tabela</button>
+            <div class="crud-tab-indicator"></div>
+        </div>
+
+        <section class="form-section crud-visible" id="secaoDados">
+            <h2 id="tituloFormulario">Cadastrar propaganda</h2>
+            <form id="propagandaForm">
+                <div class="search-container">
+                    <label for="searchId">Buscar por ID:</label>
+                    <div class="search-input-group">
+                        <input type="number" id="searchId" min="1" placeholder="Digite o ID">
+                        <button type="button" id="btnBuscar">Buscar</button>
+                        <button type="button" id="btnIncluir" class="btn-primary">Incluir</button>
+                        <button type="button" id="btnAlterar" class="btn-secondary" hidden>Alterar</button>
+                        <button type="button" id="btnExcluir" class="btn-danger" hidden>Excluir</button>
+                        <button type="submit" id="btnSalvar" class="btn-save" hidden>Salvar</button>
+                        <button type="button" id="btnCancelar" class="btn-cancel">Cancelar</button>
+                    </div>
+                </div>
+
+                <fieldset id="formFields" disabled>
+                    <legend>Informações da propaganda</legend>
+                    <div class="form-grid">
+                        <label>ID
+                            <input id="id_propaganda" type="text" disabled placeholder="Gerado automaticamente">
+                        </label>
+                        <label>Título
+                            <input id="titulo" type="text" maxlength="100" required>
+                        </label>
+                        <label class="wide">Descrição
+                            <textarea id="descricao" maxlength="250" rows="3" placeholder="Texto que aparece junto da imagem"></textarea>
+                        </label>
+                        <label>Texto do botão
+                            <input id="texto_botao" type="text" maxlength="35" value="COMPRE AGORA">
+                        </label>
+                        <label>Link do botão
+                            <input id="link_destino" type="text" maxlength="500" value="/menu" placeholder="/menu ou https://...">
+                        </label>
+                        <label>Ordem de exibição
+                            <input id="ordem" type="number" min="0" step="1" value="0">
+                        </label>
+                        <label class="check-label">
+                            <input id="ativo" type="checkbox" checked> Propaganda ativa
+                        </label>
+                        <label class="wide">Imagem do banner (JPG, PNG, WEBP ou GIF — até 10 MB)
+                            <input id="imagem" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                        </label>
+                        <div class="preview-wrap wide">
+                            <img id="previewImagem" alt="Prévia da propaganda" hidden>
+                            <span id="semPreview">A prévia da imagem aparecerá aqui.</span>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="list-section" id="secaoTabela">
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>ID</th><th>Imagem</th><th>Título</th><th>Ordem</th><th>Status</th></tr></thead>
+                    <tbody id="tabelaPropagandas"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div id="messageContainer" class="message-container"></div>
+    <script src="/propaganda/propaganda.js" defer></script>
+</body>
+</html>

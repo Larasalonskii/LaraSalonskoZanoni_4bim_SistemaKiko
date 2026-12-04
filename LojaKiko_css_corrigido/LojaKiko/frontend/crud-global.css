@@ -1,0 +1,340 @@
+
+/* =====================================================
+   KIKO MILANO — GLOBAL DOS CRUDs
+   Identidade: Dark Boutique
+   Estilos compartilhados sem sobrescrever os CSS individuais
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* PALETA COMPARTILHADA */
+
+:root {
+    --crud-bg: #ffffff;
+    --crud-surface: #ffffff;
+    --crud-surface-2: #f7f7f7;
+    --crud-surface-3: #f2f2f2;
+
+    --crud-text: #111111;
+    --crud-white: #111111;
+    --crud-muted: #666666;
+
+    --crud-pink: #000000;
+    --crud-pink-light: #444444;
+    --crud-pink-dark: #222222;
+    --crud-pink-soft: #eeeeee;
+
+    --crud-border: #e5e5e5;
+    --crud-border-light: #cfcfcf;
+
+    --crud-shadow: 0 15px 40px rgba(0,0,0,0.09);
+    --crud-transition: .22s ease;
+}
+
+/* CONFIGURAÇÃO GERAL */
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+}
+
+:where(body) {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--crud-bg);
+    color: var(--crud-text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+:where(*, *::before, *::after) {
+    box-sizing: border-box;
+}
+
+/* FONTES DOS TÍTULOS */
+
+:where(h1, h2, h3, legend) {
+    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
+}
+
+/* BARRA SUPERIOR */
+
+:where(.crud-topbar) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 18px auto 0;
+    padding: 0 clamp(18px, 3vw, 36px);
+}
+
+:where(.crud-topbar a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    color: var(--crud-muted);
+    background: var(--crud-surface);
+    border: 1px solid var(--crud-border);
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: var(--crud-transition);
+}
+
+:where(.crud-topbar a:hover) {
+    color: var(--crud-pink-light);
+    border-color: var(--crud-border-light);
+    background: var(--crud-surface-2);
+}
+
+/* CABEÇALHO */
+
+:where(body > header:not(.crud-topbar)) {
+    padding: 35px 20px 25px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+:where(body > header h1) {
+    margin: 0;
+    color: var(--crud-white);
+    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+:where(main) {
+    width: min(1400px, calc(100% - 36px));
+    margin: 24px auto 65px;
+    min-width: 0;
+}
+
+/* PROTEÇÃO CONTRA ESTOURO DE CONTEÚDO */
+
+:where(.form-section, .list-section, .table-container,
+.search-container, form, fieldset) {
+    min-width: 0;
+}
+
+/* FORMULÁRIOS E SEÇÕES */
+
+:where(.form-section, .list-section) {
+    background: var(--crud-surface);
+    border: 1px solid var(--crud-border);
+    box-shadow: var(--crud-shadow);
+}
+
+/* TÍTULOS INTERNOS */
+
+:where(.form-section h2, .list-section h2) {
+    color: var(--crud-pink-light);
+    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
+    font-weight: 500;
+}
+
+/* FIELDSETS */
+
+:where(fieldset) {
+    min-width: 0;
+    border: 1px solid var(--crud-border);
+    background: #f7f7f7;
+}
+
+:where(legend) {
+    color: var(--crud-pink-light);
+    font-size: 15px;
+}
+
+/* CAMPOS E LABELS */
+
+:where(label) {
+    color: var(--crud-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea) {
+    max-width: 100%;
+    background: #f7f7f7;
+    border: 1px solid var(--crud-border);
+    color: var(--crud-text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: var(--crud-transition);
+}
+
+:where(input::placeholder, textarea::placeholder) {
+    color: #6b6b6b;
+}
+
+:where(input:focus, select:focus, textarea:focus) {
+    border-color: var(--crud-pink-dark);
+    outline: none;
+}
+
+:where(input:disabled, select:disabled, textarea:disabled,
+input[readonly]) {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+:where(select option) {
+    background: var(--crud-surface-2);
+    color: var(--crud-text);
+}
+
+/* CHECKBOX E RADIO */
+
+:where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--crud-pink);
+}
+
+/* BOTÕES — BASE COMPARTILHADA */
+
+:where(button) {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: var(--crud-transition);
+}
+
+:where(button:hover:not(:disabled)) {
+    filter: brightness(1.08);
+}
+
+:where(button:active:not(:disabled)) {
+    transform: translateY(0);
+}
+
+:where(button:disabled) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* BOTÕES COM CLASSES PADRÃO */
+
+:where(button.btn-primary, button.btn-save) {
+    background: var(--crud-pink-dark);
+    color: var(--crud-white);
+    border-color: transparent;
+}
+
+:where(button.btn-secondary) {
+    background: var(--crud-surface-3);
+    color: var(--crud-pink-light);
+    border-color: var(--crud-border-light);
+}
+
+:where(button.btn-danger) {
+    background: transparent;
+    color: #222222;
+    border-color: #d0d0d0;
+}
+
+:where(button.btn-cancel) {
+    background: var(--crud-surface-2);
+    color: var(--crud-muted);
+    border-color: var(--crud-border-light);
+}
+
+/* TABELAS */
+
+:where(.table-container) {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--crud-surface);
+    border: 1px solid var(--crud-border);
+}
+
+:where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--crud-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+:where(thead) {
+    background: var(--crud-surface-3);
+}
+
+:where(th) {
+    color: var(--crud-pink-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+:where(td) {
+    color: var(--crud-muted);
+    font-size: 13px;
+}
+
+:where(th, td) {
+    border-bottom: 1px solid var(--crud-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+:where(tbody tr:hover) {
+    background: rgba(0,0,0,0.022);
+}
+
+:where(tbody tr:last-child td) {
+    border-bottom: none;
+}
+
+/* MENSAGENS */
+
+:where(.message-container) {
+    color: var(--crud-pink-light);
+    background: var(--crud-pink-soft);
+    border: 1px solid var(--crud-border-light);
+}
+
+/* RODAPÉ */
+
+:where(footer) {
+    color: var(--crud-muted);
+    background: #f7f7f7;
+    border-top: 1px solid var(--crud-border);
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    :where(main) {
+        width: calc(100% - 22px);
+        margin-top: 15px;
+    }
+
+    :where(.crud-topbar) {
+        margin-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    :where(.table-container) {
+        overflow-x: auto;
+    }
+}

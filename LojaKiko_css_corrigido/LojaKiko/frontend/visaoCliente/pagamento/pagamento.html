@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pagamento</title>
+
+    <link rel="stylesheet" href="/visaoCliente/pagamento/pagamento.css">
+    <link rel="stylesheet" href="/alerta.css">
+    <link rel="stylesheet" href="/kiko-theme.css">
+
+    <style>
+        /* TELA DE PEDIDO FINALIZADO */
+        .sucesso-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s ease, visibility .5s ease;
+        }
+
+        .sucesso-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sucesso-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            color: #111;
+            padding: 55px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(35px) scale(.95);
+            opacity: 0;
+            transition: transform .65s cubic-bezier(.2,.8,.2,1),
+                        opacity .65s ease;
+        }
+
+        .sucesso-overlay.ativo .sucesso-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .sucesso-logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 35px;
+            animation: aparecer 1s ease both;
+        }
+
+        .sucesso-check {
+            width: 88px;
+            height: 88px;
+            border: 2px solid #111;
+            border-radius: 50%;
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sucesso-check svg {
+            width: 43px;
+            height: 43px;
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+        }
+
+        .sucesso-overlay.ativo .sucesso-check svg {
+            animation: desenharCheck .8s ease .5s forwards;
+        }
+
+        .sucesso-titulo {
+            font-size: clamp(25px, 5vw, 35px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0 0 15px;
+            animation: aparecer .8s ease .3s both;
+        }
+
+        .sucesso-descricao {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            margin: 0 auto 25px;
+            max-width: 310px;
+            animation: aparecer .8s ease .5s both;
+        }
+
+        .sucesso-divisor {
+            width: 45px;
+            height: 2px;
+            background: #111;
+            margin: 25px auto;
+            animation: expandir .8s ease .6s both;
+        }
+
+        .sucesso-numero {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .sucesso-botao {
+            display: inline-block;
+            padding: 16px 30px;
+            background: #111;
+            color: #fff;
+            border: 1px solid #111;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background .3s, color .3s;
+        }
+
+        .sucesso-botao:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        .sucesso-assinatura {
+            margin-top: 35px;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #999;
+        }
+
+        .particula {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #111;
+            top: -10px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sucesso-overlay.ativo .particula {
+            animation: cair 2.5s ease-in infinite;
+        }
+
+        .particula:nth-child(1) { left: 12%; animation-delay: .2s; }
+        .particula:nth-child(2) { left: 30%; animation-delay: .8s; }
+        .particula:nth-child(3) { left: 52%; animation-delay: .4s; }
+        .particula:nth-child(4) { left: 75%; animation-delay: 1s; }
+        .particula:nth-child(5) { left: 90%; animation-delay: .6s; }
+
+        @keyframes desenharCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes expandir {
+            from { width: 0; }
+            to { width: 45px; }
+        }
+
+        @keyframes cair {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+            15% { opacity: .7; }
+            100% {
+                transform: translateY(500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sucesso-card {
+                padding: 45px 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sucesso-overlay *,
+            .sucesso-overlay *::before {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="topo">
+            <h1>KIKO MILANO - Pagamento</h1>
+        </div>
+
+        <nav class="nav">
+            <ul class="nav__menu">
+                <li class="nav__menu-item"><a href="/menu">Início</a></li>
+                <li class="nav__menu-item"><a href="#">Sobre</a></li>
+                <li class="nav__menu-item"><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="resumo-pedido">
+            <h2>Resumo do Pedido</h2>
+
+            <div class="valor-total">
+                <p>Valor Total:</p>
+                <p id="valor-total" class="valor">R$ 0,00</p>
+            </div>
+
+            <div class="valor-restante">
+                <p>Valor Restante:</p>
+                <p id="valor-restante" class="valor">R$ 0,00</p>
+            </div>
+        </section>
+
+        <section class="formas-pagamento">
+            <h2>Formas de Pagamento</h2>
+
+            <div class="selecao-pagamento">
+                <label for="forma-pagamento">Adicionar Forma de Pagamento:</label>
+                <label for="forma-pagamento">Forma de Pagamento</label>
+
+                <select id="forma-pagamento">
+                    <option value="">Selecione uma forma de pagamento</option>
+                </select>
+
+                <button type="button" id="btn-adicionar" class="btn-adicionar">
+                    Adicionar
+                </button>
+            </div>
+
+            <form id="form-pagamento">
+                <div id="formas-adicionadas" class="formas-adicionadas"></div>
+
+                <button type="submit" id="btn-finalizar">
+                    Finalizar Pagamento
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 KIKO MILANO - Todos os direitos reservados</p>
+    </footer>
+
+    <!-- TELA ANIMADA DE SUCESSO -->
+    <div
+        class="sucesso-overlay"
+        id="tela-sucesso"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sucesso-titulo"
+        aria-hidden="true"
+    >
+        <div class="sucesso-card">
+
+            <span class="particula"></span>
+            <span class="particula"></span>
+            <span class="particula"></span>
+            <span class="particula"></span>
+            <span class="particula"></span>
+
+            <div class="sucesso-logo">KIKO MILANO</div>
+
+            <div class="sucesso-check">
+                <svg viewBox="0 0 50 50" fill="none">
+                    <path
+                        d="M10 26 L21 37 L41 14"
+                        stroke="black"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </div>
+
+            <h2 class="sucesso-titulo" id="sucesso-titulo">
+                ORDER COMPLETED
+            </h2>
+
+            <div class="sucesso-divisor"></div>
+
+            <p class="sucesso-descricao">
+                Seu pedido foi finalizado com sucesso.
+                Obrigada por escolher KIKO MILANO!
+            </p>
+
+            <p class="sucesso-numero" id="numero-pedido-sucesso">
+                THANK YOU FOR YOUR PURCHASE
+            </p>
+
+            <a href="/menu" class="sucesso-botao">
+                CONTINUAR COMPRANDO
+            </a>
+
+            <div class="sucesso-assinatura">
+                BE WHAT YOU WANT
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/alerta.js"></script>
+    <script src="/visaoCliente/pagamento/pagamento.js"></script>
+
+    <script>
+        // Função chamada pelo pagamento.js somente após sucesso confirmado.
+        window.mostrarPedidoFinalizado = function(numeroPedido) {
+            const tela = document.getElementById('tela-sucesso');
+            const numero = document.getElementById('numero-pedido-sucesso');
+
+            if (numeroPedido) {
+                numero.textContent = 'PEDIDO Nº ' + numeroPedido;
+            }
+
+            tela.classList.add('ativo');
+            tela.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+    </script>
+
+</body>
+</html>

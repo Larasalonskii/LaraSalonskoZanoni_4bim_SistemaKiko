@@ -1,0 +1,399 @@
+
+/* =========================================================
+   DETALHES DO PRODUTO — PRETO E BRANCO
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff;
+    color: #111;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.topo-detalhe {
+    width: 100%;
+    min-height: 76px;
+    padding: 16px clamp(18px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.topo-detalhe a {
+    color: #111;
+    text-decoration: none;
+}
+
+.marca {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.voltar,
+.link-carrinho {
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.voltar:hover,
+.link-carrinho:hover {
+    text-decoration: underline;
+}
+
+#contadorCarrinho {
+    display: inline-flex;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 5px;
+    padding: 0 6px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: .72rem;
+}
+
+.pagina-produto {
+    width: min(1200px, calc(100% - 40px));
+    margin: 42px auto 70px;
+}
+
+.estado {
+    padding: 50px 20px;
+    color: #555;
+    text-align: center;
+    font-size: .95rem;
+}
+
+.produto-detalhe {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+    align-items: start;
+    gap: clamp(30px, 5vw, 68px);
+}
+
+.produto-detalhe[hidden],
+.estado[hidden] {
+    display: none !important;
+}
+
+.galeria {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 82px;
+    gap: 14px;
+    align-items: start;
+}
+
+.imagem-principal-wrap {
+    min-height: 490px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6f6f6;
+    border: 1px solid #e8e8e8;
+}
+
+.imagem-principal {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+}
+
+.miniaturas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 490px;
+    overflow-y: auto;
+}
+
+.miniatura {
+    width: 100%;
+    height: 82px;
+    padding: 5px;
+    flex: 0 0 82px;
+    background: #fff;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.miniatura:hover,
+.miniatura:focus-visible {
+    border-color: #111;
+    outline: none;
+}
+
+.miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.informacoes {
+    min-width: 0;
+    padding: 8px 0;
+}
+
+.categoria {
+    margin: 0 0 12px;
+    color: #777;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.informacoes h1 {
+    margin: 0 0 12px;
+    color: #111;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+.colecao {
+    margin: 0 0 22px;
+    color: #666;
+    font-size: .9rem;
+}
+
+.preco {
+    margin: 0 0 30px;
+    color: #111;
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.texto-variacao {
+    margin: 0 0 13px;
+    color: #111;
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.grade-tons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+}
+
+.tom-opcao {
+    min-width: 0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    color: #111;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.tom-opcao:hover,
+.tom-opcao.selecionado {
+    border: 2px solid #111;
+    padding: 7px;
+    background: #f7f7f7;
+}
+
+.tom-opcao img {
+    width: 100%;
+    height: 76px;
+    object-fit: contain;
+}
+
+.tom-opcao span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: .75rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sem-tons {
+    grid-column: 1 / -1;
+    color: #666;
+    font-size: .85rem;
+}
+
+.tom-selecionado,
+.estoque {
+    min-height: 20px;
+    margin: 14px 0 0;
+    color: #444;
+    font-size: .84rem;
+}
+
+.estoque {
+    color: #555;
+}
+
+.quantidade-area {
+    margin-top: 28px;
+}
+
+.quantidade-area > label {
+    display: block;
+    margin-bottom: 10px;
+    color: #111;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.controle-quantidade {
+    width: 154px;
+    height: 44px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    border: 1px solid #ccc;
+}
+
+.controle-quantidade button {
+    background: #fff;
+    color: #111;
+    border: 0;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.controle-quantidade button:hover:not(:disabled) {
+    background: #eee;
+}
+
+.controle-quantidade button:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.controle-quantidade input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-radius: 0;
+    text-align: center;
+    font: inherit;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.controle-quantidade input::-webkit-inner-spin-button,
+.controle-quantidade input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.botao-adicionar {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.botao-adicionar:hover:not(:disabled) {
+    background: #fff;
+    color: #111;
+}
+
+.botao-adicionar:disabled {
+    background: #999;
+    border-color: #999;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+.aviso-unidade {
+    margin-top: 13px;
+    color: #777;
+    font-size: .76rem;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .topo-detalhe {
+        flex-wrap: wrap;
+        min-height: auto;
+    }
+
+    .marca {
+        width: 100%;
+    }
+
+    .pagina-produto {
+        width: min(100% - 28px, 560px);
+        margin-top: 24px;
+    }
+
+    .produto-detalhe {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .imagem-principal-wrap {
+        min-height: 340px;
+    }
+
+    .imagem-principal {
+        height: 300px;
+    }
+
+    .miniaturas {
+        max-height: 340px;
+    }
+}
+
+@media (max-width: 460px) {
+    .galeria {
+        grid-template-columns: minmax(0, 1fr) 64px;
+        gap: 8px;
+    }
+
+    .imagem-principal-wrap {
+        min-height: 270px;
+        padding: 14px;
+    }
+
+    .imagem-principal {
+        height: 240px;
+    }
+
+    .miniatura {
+        height: 64px;
+        flex-basis: 64px;
+    }
+
+    .grade-tons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

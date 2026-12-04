@@ -1,0 +1,233 @@
+/* ==========================================================
+   KIKO THEME — inspirado no visual minimalista da KIKO Milano
+   (branco, preto, títulos em caixa alta, cantos retos).
+   Carregue DEPOIS do CSS de cada página.
+   ========================================================== */
+:root{
+  --kiko-black:#000; --kiko-ink:#111; --kiko-grey:#666; --kiko-line:#e5e5e5; --kiko-bg:#fff;
+  --radius:0; --crud-radius:0;
+}
+html{ -webkit-font-smoothing:antialiased; }
+body{
+  font-family:'DM Sans',Helvetica,Arial,sans-serif;
+  background:var(--kiko-bg); color:var(--kiko-ink); letter-spacing:.01em;
+}
+
+/* Barra de aviso preta no topo (como a da KIKO) */
+.kiko-promo{
+  background:#000; color:#fff; text-align:center;
+  font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  padding:.6rem 1rem;
+}
+
+/* Títulos */
+h1,h2,h3,.header-titulo{
+  font-family:'DM Sans',Helvetica,Arial,sans-serif !important;
+  text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--kiko-ink);
+}
+.header-titulo::after{ background:#000 !important; }
+
+/* Cabeçalho + navegação */
+header{
+  background:#fff !important; border-bottom:1px solid var(--kiko-line);
+  box-shadow:none !important;
+}
+.nav__menu-item a{
+  color:var(--kiko-ink) !important; text-transform:uppercase;
+  font-size:.78rem; font-weight:600; letter-spacing:.14em; text-decoration:none;
+  background:transparent !important; border-radius:0 !important;
+  border-bottom:2px solid transparent; padding-bottom:.25rem;
+}
+.nav__menu-item a:hover{ border-bottom-color:#000; color:#000 !important; }
+
+/* Botões: sólidos pretos, cantos retos, caixa alta */
+button:not([class*="icone"]):not([class*="fechar"]):not(.nav-btn),
+.btn,[class^="btn-"],[class*=" btn-"],input[type="submit"],input[type="button"]{
+  border-radius:0 !important; text-transform:uppercase;
+  letter-spacing:.12em; font-weight:700; font-size:.78rem;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn-ver-carrinho,.btn-carrinho,.btn-aplicar-filtros{
+  background:#000 !important; color:#fff !important; border:1px solid #000 !important; box-shadow:none !important;
+}
+.btn-ver-carrinho:hover,.btn-carrinho:hover:not(:disabled),.btn-aplicar-filtros:hover{
+  background:#fff !important; color:#000 !important;
+}
+.btn-limpar-filtros,.btn-abrir-filtros{
+  background:#fff !important; color:#000 !important; border:1px solid #000 !important;
+}
+.btn-limpar-filtros:hover,.btn-abrir-filtros:hover{ background:#000 !important; color:#fff !important; }
+
+/* Campos */
+input,select,textarea{
+  border-radius:0 !important; background:#fff; color:var(--kiko-ink);
+  border:1px solid #cfcfcf;
+}
+input:focus,select:focus,textarea:focus,
+.busca-principal:focus-within{ border-color:#000 !important; box-shadow:none !important; outline:none; }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ outline:2px solid #000; outline-offset:2px; }
+.busca-principal{ border-radius:0 !important; background:#fff !important; border:1px solid #cfcfcf; }
+.busca-principal input{ border:0; }
+
+/* Vitrine / cards de produto */
+#carrossel-wrapper .produto-card{
+  background:#fff; border:1px solid var(--kiko-line); border-radius:0; box-shadow:none;
+  transition:border-color .2s ease;
+}
+#carrossel-wrapper .produto-card:hover{ border-color:#000; transform:none; box-shadow:none; }
+#carrossel-wrapper .card-imagem{ background:#f7f7f7; border-radius:0; }
+#carrossel-wrapper .card-titulo{
+  text-transform:uppercase; letter-spacing:.06em; font-size:.82rem; font-weight:700; color:#111;
+}
+#carrossel-wrapper .card-preco{ font-weight:700; color:#000; }
+
+/* Painel de filtros */
+.painel-filtros{ background:#fff !important; border-left:1px solid var(--kiko-line); box-shadow:none !important; }
+.filtros-backdrop{ background:rgba(0,0,0,.35) !important; }
+
+/* Rodapé / institucional */
+footer{ background:#000 !important; color:#fff !important; }
+footer p{ color:#cfcfcf !important; }
+.secao-institucional{ background:#f7f7f7 !important; }
+
+/* Tabelas / CRUDs */
+table{ border-collapse:collapse; }
+th{ text-transform:uppercase; letter-spacing:.1em; font-size:.74rem; background:#f7f7f7; color:#111; }
+td,th{ border-bottom:1px solid var(--kiko-line); }
+
+/* ---- ajustes pós-teste visual ---- */
+header,.topo,.nav{ background:#fff !important; }
+.header-titulo{ font-size:clamp(1.1rem,2.2vw,1.5rem) !important; letter-spacing:.14em; }
+.vitrine-busca{ border-radius:0 !important; box-shadow:none !important; background:#fff !important; border:1px solid var(--kiko-line) !important; }
+.btn-icone-busca{ background:#fff !important; color:#000 !important; border-radius:0 !important; }
+.btn-icone-busca:hover{ background:#000 !important; color:#fff !important; }
+.btn-icone-busca svg{ stroke:currentColor; }
+#carrossel-wrapper .btn-quantidade:hover:not(:disabled){ background:#000 !important; color:#fff !important; }
+.mensagem-info{ color:#666 !important; }
+
+/* Login / cadastro / esqueci-senha */
+.form-container,.login-container,.container-login{ border-radius:0 !important; box-shadow:0 2px 24px rgba(0,0,0,.06) !important; }
+.form-container button{
+  background:#000 !important; color:#fff !important; border:1px solid #000 !important;
+  border-radius:0 !important; box-shadow:none !important;
+}
+.form-container button:hover{ background:#fff !important; color:#000 !important; }
+.form-container a{ color:#000; }
+
+/* Botões primários genéricos de CRUD e telas do cliente */
+button[type="submit"],.btn-primario,.btn-salvar,.btn-finalizar,.btn-confirmar{
+  background:#000 !important; color:#fff !important; border:1px solid #000 !important; box-shadow:none !important;
+}
+button[type="submit"]:hover,.btn-primario:hover,.btn-salvar:hover,.btn-finalizar:hover,.btn-confirmar:hover{
+  background:#fff !important; color:#000 !important;
+}
+#carrossel-wrapper .produto-card{ background:#fff !important; }
+
+
+
+/* ==========================================
+   CRUD PRODUTO — LAYOUT DEFINITIVO
+========================================== */
+
+/* Aproveita melhor a largura da tela */
+main {
+    width: 96% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+}
+
+/* Seção do formulário */
+.form-section {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* IMPORTANTE: o fieldset não pode ser uma grade */
+#formFields {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Campos à esquerda e foto à direita */
+#formFields .produto-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 280px !important;
+    align-items: start !important;
+    gap: 35px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Campos distribuídos em duas colunas */
+#formFields .produto-campos {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start;
+    gap: 22px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Tons ocupam toda a largura dos campos */
+#formFields .tons-section {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+}
+
+/* Painel da foto */
+#formFields .produto-foto-lateral {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 280px !important;
+    min-width: 280px !important;
+    max-width: 280px !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+
+/* Prévia da foto */
+#formFields .produto-foto-preview {
+    position: relative !important;
+    width: 100% !important;
+    height: 280px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+}
+
+/* Imagem */
+#formFields #previewImagemProduto {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    padding: 12px !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    z-index: 2;
+}
+
+/* Celular */
+@media (max-width: 750px) {
+    #formFields .produto-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    #formFields .produto-campos {
+        grid-template-columns: 1fr !important;
+    }
+
+    #formFields .produto-foto-lateral {
+        width: 100% !important;
+        max-width: 280px !important;
+        min-width: 0 !important;
+        margin: 0 auto !important;
+    }
+}
