@@ -228,5 +228,5 @@ Antes de publicar o repositório, confira se o `.env` não foi adicionado ao con
 - **Projeto:** Loja Kiko Milano
 - **Disciplina:** Desenvolvimento Web I (DW1)
 - **Período:** 4º bimestre de 2026
-- **Aluna:** [Preencher nome completo]
-- **Turma:** [Preencher turma]
+- **Aluna:** Lara Salonski Zanoni
+- **Turma:** M32
