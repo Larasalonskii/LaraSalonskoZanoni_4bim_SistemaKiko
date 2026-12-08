@@ -901,3 +901,116 @@ footer p {
         transition: none;
     }
 }
+
+
+/* =========================================
+   KIKO — CORREÇÃO DAS FOTOS DOS TONS
+========================================= */
+
+#listaTons .tom-form-row {
+    grid-template-columns:
+        minmax(150px, 1.3fr)
+        minmax(100px, .7fr)
+        minmax(180px, 1.2fr)
+        100px
+        auto;
+    align-items: center;
+}
+
+#listaTons .tom-foto-container {
+    width: 100%;
+    min-width: 0;
+}
+
+#listaTons .tom-foto-label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    color: #555;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#listaTons .tom-foto {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 43px;
+    padding: 6px;
+    font-size: 10px;
+    overflow: hidden;
+}
+
+#listaTons .tom-preview-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#listaTons .tom-preview {
+    display: none;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #fff;
+    border: none !important;
+    box-sizing: border-box !important;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+    #listaTons .tom-form-row {
+        grid-template-columns: minmax(0, 1fr) 110px;
+    }
+
+    #listaTons .tom-foto-container {
+        grid-column: 1;
+    }
+
+    #listaTons .tom-preview-container {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #listaTons .tom-form-row button {
+        grid-column: 1 / -1;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 550px) {
+    #listaTons .tom-form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #listaTons .tom-foto-container,
+    #listaTons .tom-preview-container,
+    #listaTons .tom-form-row button {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #listaTons .tom-preview-container {
+        justify-self: start;
+    }
+
+    #listaTons .tom-form-row button {
+        width: 100%;
+    }
+}

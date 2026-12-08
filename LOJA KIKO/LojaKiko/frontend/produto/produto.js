@@ -352,40 +352,38 @@ function criarLinhaTom(tom = {}) {
     estoque.required = true;
 
     // Foto do tom
-    const foto = document.createElement('input');
+    // Foto do tom
+const fotoContainer = document.createElement('div');
+fotoContainer.className = 'tom-foto-container';
 
-    foto.type = 'file';
-    foto.className = 'tom-foto';
-    foto.accept = 'image/png,image/jpeg,image/webp';
+const fotoLabel = document.createElement('label');
+fotoLabel.textContent = 'Imagem do tom';
+fotoLabel.className = 'tom-foto-label';
 
-    // Pré-visualização da foto
-    const preview = document.createElement('img');
+const foto = document.createElement('input');
+foto.type = 'file';
+foto.className = 'tom-foto';
+foto.accept = 'image/png,image/jpeg,image/webp';
 
-    preview.className = 'tom-preview';
+fotoLabel.appendChild(foto);
+fotoContainer.appendChild(fotoLabel);
 
-    preview.style.cssText = `
-        display: none;
-        width: 90px;
-        height: 90px;
-        max-width: 90px;
-        max-height: 90px;
-        min-width: 90px;
-        min-height: 90px;
-        object-fit: contain;
-        padding: 5px;
-        box-sizing: border-box;
-        border-radius: 12px;
-    `;
+// Pré-visualização da foto
+const previewContainer = document.createElement('div');
+previewContainer.className = 'tom-preview-container';
 
-    preview.alt = 'Prévia da foto do tom';
+const preview = document.createElement('img');
+preview.className = 'tom-preview';
+preview.alt = 'Prévia da foto do tom';
 
-    if (tom.id_produto_tom && tom.imagem_produto_tom) {
+if (tom.id_produto_tom && tom.imagem_produto_tom) {
+    preview.src =
+        `${API_BASE_URL}/view-image-tom/${tom.id_produto_tom}`;
 
-        preview.src =
-            `${API_BASE_URL}/view-image-tom/${tom.id_produto_tom}`;
+    preview.style.display = 'block';
+}
 
-        preview.style.display = 'block';
-    }
+previewContainer.appendChild(preview);
 
     // Evento para selecionar foto
     foto.addEventListener('change', () => {
@@ -434,12 +432,12 @@ function criarLinhaTom(tom = {}) {
     });
 
     linha.append(
-        nome,
-        estoque,
-        foto,
-        preview,
-        remover
-    );
+    nome,
+    estoque,
+    fotoContainer,
+    previewContainer,
+    remover
+);
 
     listaTons.appendChild(linha);
 }

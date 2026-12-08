@@ -1,8 +1,3 @@
--- ATENÇÃO: SCRIPT DE RECRIACAO COMPLETA. Os DROP TABLE/SEQUENCE abaixo apagam
--- os dados existentes dessas tabelas. Execute somente em banco de teste ou
--- depois de fazer backup. Este arquivo foi corrigido para incluir o ponto e
--- virgula que faltava antes do segundo BEGIN (apos SELECT * FROM produto).
-
 
 DROP TABLE IF EXISTS public.pagamento_has_forma_pagamento CASCADE;
 DROP TABLE IF EXISTS public.pedido_has_produto CASCADE;
@@ -28,9 +23,6 @@ DROP SEQUENCE IF EXISTS public.colecao_id_colecao_seq;
 DROP SEQUENCE IF EXISTS public.tom_id_tom_seq;
 DROP SEQUENCE IF EXISTS public.pagamento_id_pagamento_seq;
 
--- ============================================================
--- TABELAS
--- ============================================================
 
 -- Pessoa
 CREATE TABLE public.pessoa (
@@ -226,10 +218,6 @@ CREATE TABLE public.pagamento_has_forma_pagamento (
 );
 
 
--- ============================================================
--- DADOS INICIAIS
--- ============================================================
-
 -- Cargos
 INSERT INTO public.cargo (id_cargo, nome_cargo) VALUES
 (0, 'Vendedor online'),
@@ -281,12 +269,6 @@ VALUES
 ('14', 10000, 2);
 
 
--- ============================================================
--- CLIENTES
--- TODA PESSOA CADASTRADA É CLIENTE AUTOMATICAMENTE.
--- Isso inclui funcionários e gerentes.
--- ============================================================
-
 INSERT INTO public.cliente (
     pessoa_cpf_pessoa,
     data_cadastro_cliente
@@ -298,9 +280,6 @@ FROM public.pessoa p
 ON CONFLICT (pessoa_cpf_pessoa) DO NOTHING;
 
 
--- ============================================================
--- ATUALIZAÇÃO DAS SEQUENCES
--- ============================================================
 
 SELECT setval(
     'public.cargo_id_cargo_seq',
@@ -309,9 +288,6 @@ SELECT setval(
 );
 
 
--- ============================================================
--- NOVAS FUNCIONALIDADES
--- ============================================================
 
 -- Controle de entrega dos pedidos
 ALTER TABLE public.pedido
@@ -346,9 +322,6 @@ ALTER TABLE public.tom
 DROP CONSTRAINT IF EXISTS tom_nome_tom_key;
 
 
--- ============================================================
--- CATEGORIAS DE PRODUTOS
--- ============================================================
 
 CREATE TABLE IF NOT EXISTS public.categoria_produto (
     id_categoria_produto SERIAL PRIMARY KEY,
@@ -385,9 +358,6 @@ ALTER TABLE public.tom
 DROP CONSTRAINT IF EXISTS tom_nome_tom_key;
 
 
--- ============================================================
--- CONFERÊNCIA: PESSOAS E SEUS CADASTROS DE CLIENTE
--- ============================================================
 
 SELECT
     p.cpf_pessoa,
@@ -431,22 +401,6 @@ ALTER COLUMN nome_tom TYPE VARCHAR(40);
 
 
 
--- ============================================================
--- CATÁLOGO INICIAL KIKO MILANO - CANDYSHOP
--- Coleções: IDs 7 a 25 | Categorias: IDs 1 a 10
---
--- IMPORTANTE:
--- * Produtos e tons identificáveis foram transcritos de páginas oficiais
---   da KIKO Milano consultadas em 26/11/2026. Quando a página mostrava
---   apenas "+N tons", foram inseridos somente os nomes efetivamente visíveis.
--- * O catálogo oficial varia por país e por disponibilidade.
--- * Preços ficam NULL e estoques começam em zero para não inventar
---   valores de venda/estoque da CandyShop.
--- * Imagens ficam NULL para serem cadastradas depois.
--- * Produtos sem variação de cor usam o tom "Único".
--- * Coleções antigas sem produto confirmado nas páginas consultadas
---   são cadastradas, mas não recebem produtos inventados.
--- ============================================================
 
 BEGIN;
 
@@ -780,11 +734,6 @@ ORDER BY c.id_colecao, p.nome_produto, t.nome_tom;
 
 
 
--- ============================================================
--- KIKO MILANO - PREÇOS EM REAIS (R$)
--- Conversão: 1 EUR = R$ 6,0878
--- Arredondamento comercial: intervalos de R$ 5, terminando em ,90
--- ============================================================
 
 BEGIN;
 
@@ -1325,5 +1274,6 @@ CREATE TABLE IF NOT EXISTS public.propaganda (
 
 CREATE INDEX IF NOT EXISTS idx_propaganda_ativa_ordem
 ON public.propaganda (ativo, ordem, id_propaganda);
+
 
 
